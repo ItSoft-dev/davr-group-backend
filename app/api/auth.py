@@ -14,7 +14,7 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
     admin = db.query(Admin).filter(Admin.username == data.username).first()
     if not admin or not verify_password(data.password, admin.password_hash):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
-    token = create_access_token(data={"sub": admin.username})
+    token = create_access_token(data={"sub": admin.username, "role": admin.role})
     return {"access_token": token, "token_type": "bearer"}
 
 

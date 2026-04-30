@@ -9,7 +9,10 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.database import get_db
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+pwd_context = CryptContext(
+    schemes=["bcrypt_sha256", "bcrypt"],
+    deprecated="auto",
+)
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
 
@@ -47,3 +50,15 @@ def get_current_admin(token: str = Depends(oauth2_scheme), db: Session = Depends
     if admin is None:
         raise credentials_exception
     return admin
+
+
+def require_roles(*allowed_roles: str):
+    def _role_checker(admin=Depends(get_current_admin)):
+        if getattr(admin, "role", None) not in allowed_roles:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Insufficient permissions",
+            )
+        return admin
+
+    return _role_checker

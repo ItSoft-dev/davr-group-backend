@@ -3,12 +3,32 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
 
 from app.core.config import settings
 from app.core.database import engine, Base
 from app.api import auth, services, fleet, testimonials, content, contacts, quotes, upload, dashboard, legal
 
 Base.metadata.create_all(bind=engine)
+
+
+def _ensure_admin_role_column() -> None:
+    with engine.begin() as conn:
+        columns = conn.execute(text("PRAGMA table_info(admins)")).fetchall()
+        column_names = {col[1] for col in columns}
+        if "role" not in column_names:
+            conn.execute(text("ALTER TABLE admins ADD COLUMN role VARCHAR(50) DEFAULT 'operator' NOT NULL"))
+            conn.execute(
+                text(
+                    "UPDATE admins SET role = CASE "
+                    "WHEN username = 'admin' THEN 'super_admin' "
+                    "WHEN username = 'manager' THEN 'manager' "
+                    "ELSE 'operator' END"
+                )
+            )
+
+
+_ensure_admin_role_column()
 
 app = FastAPI(title=settings.APP_NAME, docs_url="/api/docs", redoc_url="/api/redoc")
 

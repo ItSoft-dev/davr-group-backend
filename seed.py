@@ -17,7 +17,20 @@ for model in [Admin, Service, FleetVehicle, FleetFeature, Testimonial,
 db.commit()
 
 # ---- Admin ----
-db.add(Admin(username="admin", password_hash=hash_password("admin123"), full_name="Admin"))
+admins_data = [
+    {"username": "admin", "password": "admin123", "full_name": "Super Admin", "role": "super_admin"},
+    {"username": "manager", "password": "manager123", "full_name": "Manager Admin", "role": "manager"},
+    {"username": "operator", "password": "operator123", "full_name": "Operator Admin", "role": "operator"},
+]
+for admin_data in admins_data:
+    db.add(
+        Admin(
+            username=admin_data["username"],
+            password_hash=hash_password(admin_data["password"]),
+            full_name=admin_data["full_name"],
+            role=admin_data["role"],
+        )
+    )
 db.commit()
 
 # ---- Hero Section ----
@@ -209,4 +222,6 @@ db.commit()
 
 db.close()
 print("Database seeded successfully!")
-print("Admin credentials: username=admin, password=admin123")
+print("Admin credentials:")
+for admin_data in admins_data:
+    print(f"- username={admin_data['username']}, password={admin_data['password']}, role={admin_data['role']}")

@@ -10,6 +10,7 @@ class Admin(Base):
     username = Column(String(100), unique=True, nullable=False)
     password_hash = Column(String(255), nullable=False)
     full_name = Column(String(200), default="")
+    role = Column(String(50), nullable=False, default="operator")
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 

@@ -17,6 +17,7 @@ class AdminOut(BaseModel):
     id: int
     username: str
     full_name: str
+    role: str
 
     class Config:
         from_attributes = True
