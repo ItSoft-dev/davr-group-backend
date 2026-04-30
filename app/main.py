@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.core.config import settings
 from app.core.database import engine, Base
-from app.api import auth, services, fleet, testimonials, content, contacts, quotes, upload, dashboard
+from app.api import auth, services, fleet, testimonials, content, contacts, quotes, upload, dashboard, legal
 
 Base.metadata.create_all(bind=engine)
 
@@ -29,6 +29,7 @@ app.include_router(contacts.router)
 app.include_router(quotes.router)
 app.include_router(upload.router)
 app.include_router(dashboard.router)
+app.include_router(legal.router)
 
 os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
 

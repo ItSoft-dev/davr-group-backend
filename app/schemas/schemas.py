@@ -382,6 +382,30 @@ class HeroSectionOut(HeroSectionBase):
         from_attributes = True
 
 
+# ---- Legal Page ----
+class LegalPageCreate(BaseModel):
+    slug: str
+    title: str
+    content: str = ""
+
+
+class LegalPageUpdate(BaseModel):
+    title: str | None = None
+    content: str | None = None
+
+
+class LegalPageOut(BaseModel):
+    id: int
+    slug: str
+    title: str
+    content: str
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+
+    class Config:
+        from_attributes = True
+
+
 # ---- Dashboard Stats ----
 class DashboardStats(BaseModel):
     total_contacts: int

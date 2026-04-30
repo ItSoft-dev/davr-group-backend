@@ -154,3 +154,13 @@ class HeroSection(Base):
     background_image = Column(String(500), default="")
     is_active = Column(Boolean, default=True)
     order = Column(Integer, default=0)
+
+
+class LegalPage(Base):
+    __tablename__ = "legal_pages"
+    id = Column(Integer, primary_key=True, index=True)
+    slug = Column(String(100), unique=True, nullable=False)  # "privacy-policy" or "terms-of-service"
+    title = Column(String(300), nullable=False)
+    content = Column(Text, default="")  # Raw HTML content
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), onupdate=func.now())

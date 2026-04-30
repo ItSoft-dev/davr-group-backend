@@ -4,7 +4,7 @@ from app.core.database import SessionLocal, engine, Base
 from app.core.security import hash_password
 from app.models.models import (
     Admin, Service, FleetVehicle, FleetFeature, Testimonial,
-    Stat, CompanyInfo, TimelineEvent, CompanyValue, WhyChooseUs, HeroSection,
+    Stat, CompanyInfo, TimelineEvent, CompanyValue, WhyChooseUs, HeroSection, LegalPage,
 )
 
 Base.metadata.create_all(bind=engine)
@@ -12,7 +12,7 @@ db = SessionLocal()
 
 # Clear existing data
 for model in [Admin, Service, FleetVehicle, FleetFeature, Testimonial,
-              Stat, CompanyInfo, TimelineEvent, CompanyValue, WhyChooseUs, HeroSection]:
+              Stat, CompanyInfo, TimelineEvent, CompanyValue, WhyChooseUs, HeroSection, LegalPage]:
     db.query(model).delete()
 db.commit()
 
@@ -170,6 +170,41 @@ info_data = [
 ]
 for i in info_data:
     db.add(CompanyInfo(**i))
+db.commit()
+
+# ---- Legal Pages ----
+db.add(LegalPage(
+    slug="privacy-policy",
+    title="Privacy Policy",
+    content="""<div style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.8; color: #1a2537; max-width: 100%; padding: 10px 0;">
+  <p style="color: #667085; font-size: 14px; margin-bottom: 32px;">Last Updated: April 2025</p>
+  <p style="font-size: 15px; margin-bottom: 20px; color: #444;">Davr Group LLC ("Company," "we," "us") respects your privacy. This Privacy Policy explains how we collect, use, and protect your personal information when you visit our website or use our services.</p>
+  <h2 style="color: #0c7649; font-size: 20px; font-weight: 600; margin-top: 36px; margin-bottom: 12px; border-bottom: 2px solid #e8f5ee; padding-bottom: 8px;">1. Information We Collect</h2>
+  <p style="font-size: 15px; margin-bottom: 20px; color: #444;">We may collect the following information: name, email address, phone number, company name, shipping details when you submit a quote request or contact form.</p>
+  <h2 style="color: #0c7649; font-size: 20px; font-weight: 600; margin-top: 36px; margin-bottom: 12px; border-bottom: 2px solid #e8f5ee; padding-bottom: 8px;">2. How We Use Your Information</h2>
+  <p style="font-size: 15px; margin-bottom: 20px; color: #444;">We use your information to respond to inquiries, provide freight quotes, process shipments, improve our services, and communicate important updates.</p>
+  <h2 style="color: #0c7649; font-size: 20px; font-weight: 600; margin-top: 36px; margin-bottom: 12px; border-bottom: 2px solid #e8f5ee; padding-bottom: 8px;">3. Data Protection</h2>
+  <p style="font-size: 15px; margin-bottom: 20px; color: #444;">We implement appropriate security measures to protect your personal data from unauthorized access, alteration, or disclosure.</p>
+  <h2 style="color: #0c7649; font-size: 20px; font-weight: 600; margin-top: 36px; margin-bottom: 12px; border-bottom: 2px solid #e8f5ee; padding-bottom: 8px;">4. Contact Us</h2>
+  <p style="font-size: 15px; margin-bottom: 20px; color: #444;">If you have questions about this Privacy Policy, contact us at info@davrgroup.com.</p>
+</div>""",
+))
+db.add(LegalPage(
+    slug="terms-of-service",
+    title="Terms of Service",
+    content="""<div style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.8; color: #1a2537; max-width: 100%; padding: 10px 0;">
+  <p style="color: #667085; font-size: 14px; margin-bottom: 32px;">Last Updated: April 2025</p>
+  <p style="font-size: 15px; margin-bottom: 20px; color: #444;">These Terms of Service ("Terms") govern your access to and use of the website operated by Davr Group LLC ("Company," "we," "us"). By using this website, you agree to these Terms.</p>
+  <h2 style="color: #0c7649; font-size: 20px; font-weight: 600; margin-top: 36px; margin-bottom: 12px; border-bottom: 2px solid #e8f5ee; padding-bottom: 8px;">1. Use of the Website</h2>
+  <p style="font-size: 15px; margin-bottom: 20px; color: #444;">You may use this website only for lawful purposes and in accordance with these Terms. You agree not to misuse the site, attempt unauthorized access, interfere with security features, or use automated means to scrape or overload our systems without permission.</p>
+  <h2 style="color: #0c7649; font-size: 20px; font-weight: 600; margin-top: 36px; margin-bottom: 12px; border-bottom: 2px solid #e8f5ee; padding-bottom: 8px;">2. Not Legal or Professional Advice</h2>
+  <p style="font-size: 15px; margin-bottom: 20px; color: #444;">Content on this site is for general information about our freight and logistics services. It does not constitute legal, financial, or other professional advice.</p>
+  <h2 style="color: #0c7649; font-size: 20px; font-weight: 600; margin-top: 36px; margin-bottom: 12px; border-bottom: 2px solid #e8f5ee; padding-bottom: 8px;">3. Limitation of Liability</h2>
+  <p style="font-size: 15px; margin-bottom: 20px; color: #444;">Davr Group LLC shall not be liable for any indirect, incidental, or consequential damages arising from the use of this website or our services.</p>
+  <h2 style="color: #0c7649; font-size: 20px; font-weight: 600; margin-top: 36px; margin-bottom: 12px; border-bottom: 2px solid #e8f5ee; padding-bottom: 8px;">4. Contact</h2>
+  <p style="font-size: 15px; margin-bottom: 20px; color: #444;">For questions about these Terms, please contact us at info@davrgroup.com.</p>
+</div>""",
+))
 db.commit()
 
 db.close()
