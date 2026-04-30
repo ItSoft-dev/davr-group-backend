@@ -3,7 +3,8 @@ uvicorn[standard]
 sqlalchemy
 alembic
 python-jose[cryptography]
-passlib[bcrypt]
+bcrypt==4.2.1
+passlib
 python-multipart
 aiofiles
 pillow
